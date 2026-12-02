@@ -1,0 +1,1581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Year 6 Geography Fieldwork: Traffic & Litter Survey</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+        }
+        /* Custom scrollbar for smooth iPad scrolling */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        .tap-active:active {
+            transform: scale(0.96);
+        }
+
+        /* Clean A4 Print Layout for Exercise Books */
+        @media print {
+            body {
+                background: #ffffff !important;
+                color: #000000 !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+            body > *:not(#printable-worksheet) {
+                display: none !important;
+            }
+            #printable-worksheet {
+                display: block !important;
+                width: 100% !important;
+            }
+            /* Ask the printer to keep coloured bars and table headers */
+            #printable-worksheet, #printable-worksheet * {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            @page {
+                size: A4 portrait;
+                margin: 12mm;
+            }
+        }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-800 min-h-screen flex flex-col select-none">
+
+    <!-- Top Navigation Bar -->
+    <header class="bg-emerald-700 text-white shadow-md sticky top-0 z-30">
+        <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-3">
+                <div class="bg-emerald-800 p-2 rounded-xl border border-emerald-500/40">
+                    <!-- Compass / Fieldwork SVG Icon -->
+                    <svg class="w-7 h-7 text-emerald-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/>
+                    </svg>
+                </div>
+                <div>
+                    <span class="text-xs uppercase tracking-wider font-bold text-emerald-200 block">Year 6 Geography Fieldwork</span>
+                    <h1 class="text-lg sm:text-xl font-extrabold leading-tight">Population Impact: Data Collection</h1>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex items-center gap-2">
+                <button onclick="openSummaryModal()" class="bg-amber-400 hover:bg-amber-300 text-slate-900 font-bold px-4 py-2.5 rounded-xl shadow-sm flex items-center gap-2 transition tap-active text-sm sm:text-base">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                    </svg>
+                    Compare &amp; Findings
+                </button>
+                <button onclick="openResetModal()" title="Reset All Data" class="bg-emerald-800 hover:bg-emerald-900 text-emerald-100 p-2.5 rounded-xl transition tap-active">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Area & Tool Selector Tabs (Location 1, Location 2, Sound Monitor) -->
+        <div class="bg-emerald-800/80 border-t border-emerald-600/50">
+            <div class="max-w-5xl mx-auto px-4 py-2.5 flex flex-wrap gap-2.5">
+                <!-- Location tabs injected by JS -->
+                <div id="location-tabs" class="contents"></div>
+
+                <button id="add-location-btn" onclick="addLocation()" class="shrink-0 py-2.5 px-4 rounded-xl font-bold border-2 border-dashed border-emerald-400/70 text-emerald-50 hover:bg-emerald-900 transition tap-active flex items-center justify-center gap-1.5 text-sm sm:text-base">
+                    <span class="text-xl leading-none">+</span> Add Location
+                </button>
+
+                <button id="tab-sound" onclick="switchView('sound')" class="flex-1 min-w-[170px] py-2.5 px-3.5 rounded-xl font-bold text-left transition flex items-center justify-between bg-emerald-900/60 text-emerald-100 hover:bg-emerald-900">
+                    <div class="flex items-center gap-2.5 truncate pr-2">
+                        <div class="bg-rose-500/20 p-1.5 rounded-lg text-rose-300 shrink-0">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"/>
+                            </svg>
+                        </div>
+                        <div class="truncate">
+                            <span class="text-[11px] uppercase tracking-wider text-rose-300 block font-extrabold">Quantitative Tool</span>
+                            <span class="text-sm sm:text-base truncate block">Sound Monitor (dB)</span>
+                        </div>
+                    </div>
+                    <span id="badge-sound" class="bg-emerald-800 text-emerald-200 text-xs font-bold px-2.5 py-1 rounded-full shrink-0">Open</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="max-w-5xl w-full mx-auto px-4 py-6 flex-1">
+
+        <!-- VIEW 1 & 2: Location Data Collection View -->
+        <div id="location-survey-view" class="space-y-6">
+
+            <!-- Enquiry Question & Location Details Card -->
+            <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-100">
+                    <div>
+                        <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-lg mb-1">
+                            Enquiry Question
+                        </span>
+                        <h2 class="text-lg sm:text-xl font-bold text-slate-800">How is population impacting traffic, litter, and noise in our locality?</h2>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <span class="text-xs font-semibold text-slate-500 bg-slate-100 px-3 py-1.5 rounded-lg">Auto-saved on iPad</span>
+                        <button id="remove-location-btn" onclick="openRemoveModal()" class="hidden text-xs font-bold text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 px-3 py-1.5 rounded-lg transition tap-active">
+                            Remove this location
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Editable Location Metadata -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4">
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Area Name / Street</label>
+                        <input type="text" id="input-area-name" oninput="updateMetadata('name', this.value)" placeholder="e.g. Main Road outside school" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">OS Grid Ref / Landmark</label>
+                        <input type="text" id="input-area-grid" oninput="updateMetadata('grid', this.value)" placeholder="e.g. SE 164 331 / By bus stop" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Population Density Type</label>
+                        <select id="input-area-density" onchange="updateMetadata('density', this.value)" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                            <option value="High (Busy / Town Centre)">High (Busy / Many People)</option>
+                            <option value="Medium (Residential Street)">Medium (Residential Street)</option>
+                            <option value="Low (Quiet / Park / Rural)">Low (Quiet / Few People)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Recorded Sound Level Banner for Current Location -->
+                <div class="mt-4 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3 bg-rose-50/70 px-4 py-3 rounded-xl border border-rose-100">
+                    <div class="flex items-center gap-3">
+                        <span class="text-2xl">🔊</span>
+                        <div>
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-rose-700 block">Recorded Noise Level</span>
+                            <span id="location-sound-summary" class="text-sm font-bold text-slate-800">Not measured yet</span>
+                        </div>
+                    </div>
+                    <button onclick="switchView('sound')" class="bg-rose-600 hover:bg-rose-500 text-white text-xs sm:text-sm font-bold px-3.5 py-2 rounded-xl shadow-sm transition tap-active">
+                        Measure with Sound Monitor →
+                    </button>
+                </div>
+            </section>
+
+            <!-- Method 1: Quantitative Traffic Count (with Timer) -->
+            <section class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="bg-sky-50 border-b border-sky-100 px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="bg-sky-600 text-white text-xs font-extrabold px-2.5 py-0.5 rounded-md uppercase">Method 1 • Quantitative</span>
+                            <h3 class="text-lg font-extrabold text-sky-950">Timed Traffic Tally</h3>
+                        </div>
+                        <p class="text-sm text-sky-800 mt-0.5">Tap <strong>+1</strong> each time a vehicle or pedestrian passes during your timed count.</p>
+                    </div>
+
+                    <!-- Built-in Adjustable Fieldwork Timer -->
+                    <div class="flex flex-wrap items-center gap-2 bg-white px-3.5 py-2 rounded-xl border border-sky-200 shadow-sm self-start sm:self-auto">
+                        <div class="pr-2 border-r border-slate-200">
+                            <label for="timer-duration-select" class="text-[10px] font-bold uppercase text-slate-400 block">Duration</label>
+                            <select id="timer-duration-select" onchange="changeTimerDuration(this.value)" class="text-sm font-extrabold text-sky-800 bg-transparent focus:outline-none cursor-pointer">
+                                <option value="60">1 min</option>
+                                <option value="120">2 mins</option>
+                                <option value="180" selected>3 mins</option>
+                                <option value="300">5 mins</option>
+                                <option value="600">10 mins</option>
+                            </select>
+                        </div>
+                        <div class="text-right pr-2 border-r border-slate-200">
+                            <span class="text-[10px] font-bold uppercase text-slate-400 block">Survey Timer</span>
+                            <span id="timer-display" class="text-xl font-black font-mono text-slate-800">03:00</span>
+                        </div>
+                        <button id="timer-toggle-btn" onclick="toggleTimer()" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-3.5 py-2 rounded-xl text-sm transition tap-active">
+                            Start
+                        </button>
+                        <button onclick="resetTimer()" class="bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold px-2.5 py-2 rounded-xl text-sm transition tap-active" title="Reset Timer">
+                            ↺
+                        </button>
+                    </div>
+                </div>
+
+                <div class="p-5">
+                    <div id="traffic-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+                        <!-- Traffic tally cards injected by JS -->
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
+                        <span class="text-sm font-bold text-slate-500">Total Traffic &amp; Pedestrians Counted:</span>
+                        <span id="traffic-total" class="text-2xl font-black text-sky-700">0</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Method 2: Quantitative Litter Tally -->
+            <section class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="bg-amber-50 border-b border-amber-100 px-5 py-4">
+                    <div class="flex items-center gap-2">
+                        <span class="bg-amber-600 text-white text-xs font-extrabold px-2.5 py-0.5 rounded-md uppercase">Method 2 • Quantitative</span>
+                        <h3 class="text-lg font-extrabold text-amber-950">Litter Survey Tally</h3>
+                    </div>
+                    <p class="text-sm text-amber-900 mt-0.5">Look carefully around your safe survey zone and tally each piece of litter you spot.</p>
+                </div>
+
+                <div class="p-5">
+                    <div id="litter-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+                        <!-- Litter tally cards injected by JS -->
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
+                        <span class="text-sm font-bold text-slate-500">Total Litter Pieces Counted:</span>
+                        <span id="litter-total" class="text-2xl font-black text-amber-700">0</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Method 3: Qualitative Environmental Quality Survey (Likert Scale 1-5) -->
+            <section class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="bg-purple-50 border-b border-purple-100 px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="bg-purple-600 text-white text-xs font-extrabold px-2.5 py-0.5 rounded-md uppercase">Method 3 • Qualitative</span>
+                            <h3 class="text-lg font-extrabold text-purple-950">Environmental Quality Survey</h3>
+                        </div>
+                        <p class="text-sm text-purple-900 mt-0.5">Rate the environment from <strong>1 (Very Poor)</strong> to <strong>5 (Excellent)</strong>.</p>
+                    </div>
+                    <div class="bg-white px-4 py-2 rounded-xl border border-purple-200 text-right self-start sm:self-auto">
+                        <span class="text-xs font-bold text-slate-500 block">Quality Score</span>
+                        <span class="text-xl font-black text-purple-700"><span id="eqs-total">15</span> <span class="text-sm font-bold text-slate-400">/ 25</span></span>
+                    </div>
+                </div>
+
+                <div id="eqs-container" class="p-5 space-y-4">
+                    <!-- Environmental Quality Survey rows injected by JS -->
+                </div>
+            </section>
+
+            <!-- Method 4: Qualitative Field Notes & Observations -->
+            <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
+                <div class="flex items-center gap-2 mb-2">
+                    <span class="bg-emerald-600 text-white text-xs font-extrabold px-2.5 py-0.5 rounded-md uppercase">Method 4 • Qualitative</span>
+                    <h3 class="text-lg font-extrabold text-slate-800">Geographer's Field Notes</h3>
+                </div>
+                <p class="text-sm text-slate-600 mb-3">Describe what you can see, hear, and smell. Why do you think there is this amount of traffic, noise, and litter here?</p>
+                <textarea id="input-area-notes" rows="3" oninput="updateMetadata('notes', this.value)" placeholder="e.g. Lots of people walking to the shops, two overflowing bins near the pedestrian crossing, loud traffic noise..." class="w-full p-3.5 bg-slate-50 border border-slate-300 rounded-xl text-slate-800 font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+            </section>
+
+        </div>
+
+        <!-- VIEW 3: Sound Level Monitor Tab -->
+        <div id="sound-monitor-view" class="hidden space-y-6">
+            <section class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="bg-rose-50 border-b border-rose-100 px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="bg-rose-600 text-white text-xs font-extrabold px-2.5 py-0.5 rounded-md uppercase">Quantitative Sensor</span>
+                            <h2 class="text-lg sm:text-xl font-extrabold text-rose-950">iPad Decibel (dB) Sound Monitor</h2>
+                        </div>
+                        <p class="text-sm text-rose-900 mt-0.5">Hold your iPad steady and stay quiet while measuring environmental noise for 15 seconds.</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button id="mic-toggle-btn" onclick="toggleMicrophone()" class="bg-rose-600 hover:bg-rose-500 text-white font-extrabold px-5 py-3 rounded-xl shadow-sm flex items-center gap-2 transition tap-active">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"/>
+                            </svg>
+                            Start Listening
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Microphone Permission / Error Alert -->
+                <div id="mic-error-box" class="hidden bg-amber-50 border-b border-amber-200 px-5 py-3 text-sm text-amber-900 font-medium">
+                    ⚠️ Could not access the iPad microphone. Make sure you tap <strong>"Allow"</strong> when Safari asks for microphone permission, or check Settings &gt; Safari &gt; Microphone.
+                </div>
+
+                <div class="p-6 space-y-6">
+                    <!-- Live Decibel Readout & Gauge -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
+                        <!-- Big Live dB Card -->
+                        <div class="bg-slate-900 text-white rounded-3xl p-6 text-center shadow-inner flex flex-col items-center justify-center">
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-slate-400">Live Sound Level</span>
+                            <div class="my-2 flex items-baseline justify-center gap-1">
+                                <span id="live-db-value" class="text-6xl font-black font-mono text-emerald-400">--</span>
+                                <span class="text-xl font-bold text-slate-400">dB</span>
+                            </div>
+                            <span id="live-db-category" class="text-xs font-bold px-3 py-1 rounded-full bg-slate-800 text-slate-300">Tap "Start Listening"</span>
+                        </div>
+
+                        <!-- Live Visual Meter & 15s Sample Recorder -->
+                        <div class="md:col-span-2 bg-slate-50 border border-slate-200 rounded-3xl p-5 space-y-4">
+                            <div>
+                                <div class="flex justify-between text-xs font-extrabold text-slate-500 mb-1.5">
+                                    <span>30 dB (Whisper)</span>
+                                    <span>60 dB (Conversation)</span>
+                                    <span>90+ dB (Heavy Traffic)</span>
+                                </div>
+                                <div class="w-full h-7 bg-slate-200 rounded-full overflow-hidden p-1 shadow-inner">
+                                    <div id="db-meter-bar" class="h-full rounded-full transition-all duration-75 bg-emerald-500" style="width: 0%"></div>
+                                </div>
+                            </div>
+
+                            <!-- Session Stats (Average & Peak) -->
+                            <div class="grid grid-cols-3 gap-3 pt-1">
+                                <div class="bg-white p-3 rounded-2xl border border-slate-200 text-center">
+                                    <span class="text-[11px] font-extrabold uppercase text-slate-400 block">Average dB</span>
+                                    <span id="avg-db-value" class="text-2xl font-black text-slate-800">--</span>
+                                </div>
+                                <div class="bg-white p-3 rounded-2xl border border-slate-200 text-center">
+                                    <span class="text-[11px] font-extrabold uppercase text-slate-400 block">Peak (Loudest)</span>
+                                    <span id="peak-db-value" class="text-2xl font-black text-rose-600">--</span>
+                                </div>
+                                <div class="bg-white p-3 rounded-2xl border border-slate-200 text-center">
+                                    <span class="text-[11px] font-extrabold uppercase text-slate-400 block">Sample Timer</span>
+                                    <span id="sample-timer-value" class="text-2xl font-black font-mono text-indigo-600">15s</span>
+                                </div>
+                            </div>
+
+                            <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                                <button id="sample-15s-btn" onclick="start15sSample()" class="bg-indigo-600 hover:bg-indigo-500 text-white font-bold px-4 py-2.5 rounded-xl text-sm shadow-sm transition tap-active">
+                                    ⏱️ Run 15-Second Fair Test
+                                </button>
+                                <button onclick="resetSoundStats()" class="bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold px-3.5 py-2.5 rounded-xl text-sm transition tap-active">
+                                    Reset Readings
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Save Reading to Location 1 or Location 2 -->
+                    <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-5">
+                        <h3 class="font-extrabold text-emerald-950 text-base mb-1">Save Reading to Fieldwork Location</h3>
+                        <p class="text-xs text-emerald-800 mb-4">Once you have taken a steady reading, save the Average and Peak decibels to the location you are standing in:</p>
+                        
+                        <div id="sound-save-cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                            <!-- One save card per location, injected by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Decibel Reference Guide for Year 6 Pupils -->
+                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4">
+                        <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2.5">Geographer's Decibel Scale Guide</h4>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
+                            <div class="bg-white p-2.5 rounded-xl border border-slate-200">
+                                <span class="font-black text-emerald-600 block">30 – 45 dB</span>
+                                <span class="text-slate-600 font-medium">Quiet park, birds singing, rustling leaves</span>
+                            </div>
+                            <div class="bg-white p-2.5 rounded-xl border border-slate-200">
+                                <span class="font-black text-sky-600 block">50 – 65 dB</span>
+                                <span class="text-slate-600 font-medium">Normal conversation, quiet residential street</span>
+                            </div>
+                            <div class="bg-white p-2.5 rounded-xl border border-slate-200">
+                                <span class="font-black text-amber-600 block">70 – 80 dB</span>
+                                <span class="text-slate-600 font-medium">Busy High Street, steady cars passing</span>
+                            </div>
+                            <div class="bg-white p-2.5 rounded-xl border border-slate-200">
+                                <span class="font-black text-rose-600 block">85+ dB</span>
+                                <span class="text-slate-600 font-medium">Heavy lorries, buses, construction, sirens</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-200 text-slate-600 text-center py-4 px-4 text-xs font-medium mt-8">
+        Year 6 Geography Fieldwork Tool • Remember to stay with your group and keep safe near roads!
+    </footer>
+
+    <!-- Comparison & Findings Modal (For Lesson 5 Review & Lesson 6 Analysis) -->
+    <div id="summary-modal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-sm z-50 hidden flex items-center justify-center p-3 sm:p-6">
+        <div class="bg-white rounded-3xl shadow-2xl max-w-4xl w-full max-h-[92vh] flex flex-col overflow-hidden">
+            <div class="bg-emerald-800 text-white px-6 py-4 flex items-center justify-between">
+                <div>
+                    <span class="text-xs uppercase tracking-wider font-bold text-emerald-300 block">Lesson 5 &amp; 6 Analysis</span>
+                    <h2 class="text-xl font-extrabold">Comparing Our Fieldwork Locations</h2>
+                </div>
+                <button onclick="closeSummaryModal()" class="bg-emerald-700 hover:bg-emerald-600 p-2 rounded-xl text-white transition">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            <div id="summary-content" class="p-6 overflow-y-auto space-y-6 flex-1">
+                <!-- Dynamic comparison tables and visual bars injected here -->
+            </div>
+
+            <div class="bg-slate-50 border-t border-slate-200 px-6 py-4 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <button onclick="printFieldworkSheet()" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-5 py-3 rounded-xl shadow-sm flex items-center gap-2 transition tap-active">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
+                        </svg>
+                        Print / Save PDF for Book
+                    </button>
+                    <button onclick="saveFieldworkImage()" id="save-image-btn" class="bg-sky-600 hover:bg-sky-500 text-white font-bold px-5 py-3 rounded-xl shadow-sm flex items-center gap-2 transition tap-active disabled:opacity-60">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                        </svg>
+                        Save as Image
+                    </button>
+                    <button onclick="copyReportToClipboard()" id="copy-btn" class="bg-indigo-600 hover:bg-indigo-500 text-white font-bold px-5 py-3 rounded-xl shadow-sm flex items-center gap-2 transition tap-active">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"/>
+                        </svg>
+                        Copy Summary
+                    </button>
+                </div>
+                <button onclick="closeSummaryModal()" class="bg-slate-800 hover:bg-slate-700 text-white font-bold px-6 py-3 rounded-xl transition tap-active">
+                    Back to Survey
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Save as Image Preview (press-and-hold or Share to save to Photos) -->
+    <div id="image-modal" class="fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-3 sm:p-6">
+        <div class="bg-white rounded-3xl shadow-2xl max-w-3xl w-full max-h-[94vh] flex flex-col overflow-hidden">
+            <div class="bg-emerald-800 text-white px-5 py-3.5 flex items-center justify-between gap-3">
+                <div>
+                    <span class="text-xs uppercase tracking-wider font-bold text-emerald-300 block">Save as Image</span>
+                    <h2 class="text-lg font-extrabold">Your Fieldwork Sheet</h2>
+                </div>
+                <button onclick="closeImageModal()" class="bg-emerald-700 hover:bg-emerald-600 p-2 rounded-xl text-white transition" aria-label="Close">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+            <div id="image-modal-help" class="bg-amber-50 border-b border-amber-200 px-5 py-2.5 text-sm font-semibold text-amber-900"></div>
+            <div class="p-4 overflow-y-auto flex-1 bg-slate-100">
+                <img id="image-modal-img" alt="Fieldwork sheet" class="w-full h-auto rounded-xl shadow border border-slate-200 bg-white" style="-webkit-touch-callout: default; -webkit-user-select: auto; user-select: auto;">
+            </div>
+            <div class="bg-slate-50 border-t border-slate-200 px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
+                <button id="share-image-btn" onclick="shareFieldworkImage()" class="hidden bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-5 py-3 rounded-xl shadow-sm transition tap-active">
+                    📲 Save to Photos
+                </button>
+                <button onclick="closeImageModal()" class="bg-slate-800 hover:bg-slate-700 text-white font-bold px-6 py-3 rounded-xl transition tap-active ml-auto">
+                    Back
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hidden Printable A4 Worksheet Container (Only shown when printing/saving as PDF) -->
+    <div id="printable-worksheet" class="hidden"></div>
+
+    <!-- Custom Reset Confirmation Modal (No browser confirm() used) -->
+    <div id="reset-modal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl shadow-2xl max-w-md w-full p-6 text-center space-y-4">
+            <div class="w-14 h-14 bg-rose-100 text-rose-600 rounded-2xl flex items-center justify-center mx-auto">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                </svg>
+            </div>
+            <h3 class="text-xl font-extrabold text-slate-800">Clear All Fieldwork Data?</h3>
+            <p class="text-sm text-slate-600">This will delete any extra locations you added and reset all traffic counts, litter tallies, noise readings and survey scores back to zero.</p>
+            <div class="grid grid-cols-2 gap-3 pt-2">
+                <button onclick="closeResetModal()" class="bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold py-3 rounded-xl transition">Cancel</button>
+                <button onclick="confirmResetAll()" class="bg-rose-600 hover:bg-rose-500 text-white font-bold py-3 rounded-xl transition">Yes, Reset All</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Remove Location Confirmation Modal -->
+    <div id="remove-modal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl shadow-2xl max-w-md w-full p-6 text-center space-y-4">
+            <div class="w-14 h-14 bg-rose-100 text-rose-600 rounded-2xl flex items-center justify-center mx-auto">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                </svg>
+            </div>
+            <h3 class="text-xl font-extrabold text-slate-800">Remove This Location?</h3>
+            <p id="remove-modal-text" class="text-sm text-slate-600"></p>
+            <div class="grid grid-cols-2 gap-3 pt-2">
+                <button onclick="closeRemoveModal()" class="bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold py-3 rounded-xl transition">Cancel</button>
+                <button onclick="confirmRemoveLocation()" class="bg-rose-600 hover:bg-rose-500 text-white font-bold py-3 rounded-xl transition">Yes, Remove</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Banner -->
+    <div id="toast-banner" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-slate-900 text-white px-5 py-3 rounded-2xl shadow-xl font-bold text-sm z-50 hidden transition-opacity">
+        Action completed!
+    </div>
+
+    <script>
+        // --- Configuration for Categories ---
+        const TRAFFIC_TYPES = [
+            { id: 'cars', label: 'Cars', emoji: '🚗', color: 'sky' },
+            { id: 'vans', label: 'Vans & Lorries', emoji: '🚚', color: 'blue' },
+            { id: 'buses', label: 'Buses & Coaches', emoji: '🚌', color: 'indigo' },
+            { id: 'bikes', label: 'Bikes & Scooters', emoji: '🚲', color: 'teal' },
+            { id: 'pedestrians', label: 'Pedestrians', emoji: '🚶', color: 'cyan' }
+        ];
+
+        const LITTER_TYPES = [
+            { id: 'wrappers', label: 'Food Wrappers', emoji: '🍫' },
+            { id: 'bottles', label: 'Plastic Bottles', emoji: '🧴' },
+            { id: 'cans', label: 'Drink Cans', emoji: '🥫' },
+            { id: 'paper', label: 'Paper & Card', emoji: '📄' },
+            { id: 'other', label: 'Other Litter', emoji: '🗑️' }
+        ];
+
+        const EQS_CRITERIA = [
+            { id: 'cleanliness', label: 'Cleanliness (Amount of Litter)', low: '1 = Covered in litter', high: '5 = Spotless / No litter' },
+            { id: 'trafficNoise', label: 'Traffic & Noise Levels', low: '1 = Very loud & congested', high: '5 = Quiet & peaceful' },
+            { id: 'bins', label: 'Litter Bins Provided', low: '1 = No bins / overflowing', high: '5 = Plenty of empty bins' },
+            { id: 'greenery', label: 'Green Space & Trees', low: '1 = All concrete / no plants', high: '5 = Lots of trees & nature' },
+            { id: 'safety', label: 'Pedestrian Safety & Pavements', low: '1 = Unsafe / narrow paths', high: '5 = Wide, safe paths' }
+        ];
+
+        // --- Default Empty State ---
+        function createDefaultAreaData(defaultName, defaultDensity) {
+            return {
+                name: defaultName,
+                grid: '',
+                density: defaultDensity,
+                notes: '',
+                sound: { avg: null, peak: null },
+                traffic: { cars: 0, vans: 0, buses: 0, bikes: 0, pedestrians: 0 },
+                litter: { wrappers: 0, bottles: 0, cans: 0, paper: 0, other: 0 },
+                eqs: { cleanliness: 3, trafficNoise: 3, bins: 3, greenery: 3, safety: 3 }
+            };
+        }
+
+        // Must match the <option value="..."> entries in #input-area-density
+        const DENSITY_OPTIONS = ['High (Busy / Town Centre)', 'Medium (Residential Street)', 'Low (Quiet / Park / Rural)'];
+
+        const MIN_LOCATIONS = 2;
+        const MAX_LOCATIONS = 6;
+
+        // One colour per location, used for tabs, cards, comparison bars and the printout
+        const LOC_COLORS = [
+            { bar: 'bg-emerald-600', card: 'bg-emerald-50 border-emerald-200', text: 'text-emerald-700', inner: 'border-emerald-100', border: 'border-emerald-200', btn: 'bg-emerald-600 hover:bg-emerald-500', hexBg: '#ecfdf5', hexBorder: '#a7f3d0', hexText: '#065f46', hexBar: '#059669' },
+            { bar: 'bg-indigo-600', card: 'bg-indigo-50 border-indigo-200', text: 'text-indigo-700', inner: 'border-indigo-100', border: 'border-indigo-200', btn: 'bg-indigo-600 hover:bg-indigo-500', hexBg: '#eef2ff', hexBorder: '#c7d2fe', hexText: '#3730a3', hexBar: '#4f46e5' },
+            { bar: 'bg-orange-500', card: 'bg-orange-50 border-orange-200', text: 'text-orange-700', inner: 'border-orange-100', border: 'border-orange-200', btn: 'bg-orange-600 hover:bg-orange-500', hexBg: '#fff7ed', hexBorder: '#fed7aa', hexText: '#9a3412', hexBar: '#f97316' },
+            { bar: 'bg-pink-600', card: 'bg-pink-50 border-pink-200', text: 'text-pink-700', inner: 'border-pink-100', border: 'border-pink-200', btn: 'bg-pink-600 hover:bg-pink-500', hexBg: '#fdf2f8', hexBorder: '#fbcfe8', hexText: '#9d174d', hexBar: '#db2777' },
+            { bar: 'bg-cyan-600', card: 'bg-cyan-50 border-cyan-200', text: 'text-cyan-700', inner: 'border-cyan-100', border: 'border-cyan-200', btn: 'bg-cyan-600 hover:bg-cyan-500', hexBg: '#ecfeff', hexBorder: '#a5f3fc', hexText: '#155e75', hexBar: '#0891b2' },
+            { bar: 'bg-slate-600', card: 'bg-slate-50 border-slate-300', text: 'text-slate-700', inner: 'border-slate-200', border: 'border-slate-300', btn: 'bg-slate-600 hover:bg-slate-500', hexBg: '#f8fafc', hexBorder: '#cbd5e1', hexText: '#334155', hexBar: '#475569' }
+        ];
+
+        function locColor(index) { return LOC_COLORS[index % LOC_COLORS.length]; }
+        function locationLabel(index) { return `Location ${index + 1}`; }
+        function areaName(area, index) { return area.name || locationLabel(index); }
+
+        function escapeHtml(str) {
+            return String(str == null ? '' : str).replace(/[&<>"']/g, ch => (
+                { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]
+            ));
+        }
+
+        function createDefaultAreas() {
+            return [
+                createDefaultAreaData('Area 1: High Street / Main Road', DENSITY_OPTIONS[0]),
+                createDefaultAreaData('Area 2: Residential Lane / Park', DENSITY_OPTIONS[2])
+            ];
+        }
+
+        let appState = {
+            currentView: 0, // a location index (0, 1, 2...) or 'sound'
+            currentArea: 0, // index into appState.areas
+            areas: createDefaultAreas()
+        };
+
+        // Fill in anything missing from a location saved by an older version of the page
+        function repairArea(area, fallbackDensity) {
+            const base = createDefaultAreaData('', fallbackDensity);
+            const a = area || {};
+            const result = {
+                ...base,
+                ...a,
+                sound: { ...base.sound, ...(a.sound || {}) },
+                traffic: { ...base.traffic, ...(a.traffic || {}) },
+                litter: { ...base.litter, ...(a.litter || {}) },
+                eqs: { ...base.eqs, ...(a.eqs || {}) }
+            };
+            if (!DENSITY_OPTIONS.includes(result.density)) {
+                const prefix = String(result.density || '').split(' ')[0];
+                result.density = (prefix && DENSITY_OPTIONS.find(o => o.startsWith(prefix))) || fallbackDensity;
+            }
+            return result;
+        }
+
+        // Load saved data from localStorage if available
+        const STORAGE_KEY = 'y6_kapow_fieldwork_v2';
+        try {
+            const saved = localStorage.getItem(STORAGE_KEY);
+            if (saved) {
+                const parsed = JSON.parse(saved);
+                let areas = null, view = 0, areaIndex = 0;
+                if (parsed && Array.isArray(parsed.areas) && parsed.areas.length > 0) {
+                    areas = parsed.areas;
+                    view = parsed.currentView;
+                    areaIndex = parsed.currentArea;
+                } else if (parsed && parsed.areas && parsed.areas[1] && parsed.areas[2]) {
+                    // Older two-location format: { 1: {...}, 2: {...} } with 1-based numbers
+                    areas = [parsed.areas[1], parsed.areas[2]];
+                    areaIndex = (parsed.currentArea || 1) - 1;
+                    view = parsed.currentView === 'sound' ? 'sound' : areaIndex;
+                }
+                if (areas) {
+                    areas = areas.slice(0, MAX_LOCATIONS).map((a, i) => repairArea(a, DENSITY_OPTIONS[i === 0 ? 0 : 2]));
+                    while (areas.length < MIN_LOCATIONS) areas.push(createDefaultAreaData('', DENSITY_OPTIONS[1]));
+                    const clamp = i => Math.min(areas.length - 1, Math.max(0, Number.isInteger(i) ? i : 0));
+                    areaIndex = clamp(areaIndex);
+                    appState = {
+                        currentView: view === 'sound' ? 'sound' : clamp(view),
+                        currentArea: areaIndex,
+                        areas
+                    };
+                }
+            }
+        } catch (e) {
+            console.warn('Could not load saved state:', e);
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+            } catch (e) {
+                console.warn('Could not save state:', e);
+            }
+        }
+
+        // --- Timer Logic (Adjustable Duration for Fieldwork Traffic Count) ---
+        let selectedTimerDuration = 180;
+        let timerSeconds = 180;
+        let timerInterval = null;
+
+        function formatTime(secs) {
+            const m = Math.floor(secs / 60).toString().padStart(2, '0');
+            const s = (secs % 60).toString().padStart(2, '0');
+            return `${m}:${s}`;
+        }
+
+        function changeTimerDuration(newSeconds) {
+            selectedTimerDuration = parseInt(newSeconds, 10) || 180;
+            resetTimer();
+        }
+
+        function toggleTimer() {
+            const btn = document.getElementById('timer-toggle-btn');
+            const display = document.getElementById('timer-display');
+            if (timerInterval) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+                btn.textContent = 'Resume';
+                btn.className = 'bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-3.5 py-2 rounded-xl text-sm transition tap-active';
+            } else {
+                if (timerSeconds <= 0) timerSeconds = selectedTimerDuration;
+                btn.textContent = 'Pause';
+                btn.className = 'bg-amber-500 hover:bg-amber-400 text-slate-900 font-bold px-3.5 py-2 rounded-xl text-sm transition tap-active';
+                display.classList.remove('text-rose-600');
+                timerInterval = setInterval(() => {
+                    timerSeconds--;
+                    display.textContent = formatTime(timerSeconds);
+                    if (timerSeconds <= 0) {
+                        clearInterval(timerInterval);
+                        timerInterval = null;
+                        display.textContent = '00:00';
+                        display.classList.add('text-rose-600');
+                        btn.textContent = 'Start';
+                        btn.className = 'bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-3.5 py-2 rounded-xl text-sm transition tap-active';
+                        showToast('⏰ Time is up! Stop counting traffic.');
+                    }
+                }, 1000);
+            }
+        }
+
+        function resetTimer() {
+            if (timerInterval) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+            }
+            timerSeconds = selectedTimerDuration;
+            const display = document.getElementById('timer-display');
+            const btn = document.getElementById('timer-toggle-btn');
+            display.textContent = formatTime(timerSeconds);
+            display.classList.remove('text-rose-600');
+            btn.textContent = 'Start';
+            btn.className = 'bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-3.5 py-2 rounded-xl text-sm transition tap-active';
+        }
+
+        // --- UI Rendering ---
+        function switchView(view) {
+            appState.currentView = view;
+            if (typeof view === 'number') {
+                appState.currentArea = view;
+            }
+            saveState();
+            renderAll();
+        }
+
+        function updateMetadata(field, value) {
+            const area = appState.areas[appState.currentArea];
+            area[field] = value;
+            if (field === 'name') {
+                renderTabs();
+            }
+            saveState();
+        }
+
+        // --- Adding & Removing Locations ---
+        function addLocation() {
+            if (appState.areas.length >= MAX_LOCATIONS) {
+                showToast(`⚠️ You can have up to ${MAX_LOCATIONS} locations.`);
+                return;
+            }
+            appState.areas.push(createDefaultAreaData('', DENSITY_OPTIONS[1]));
+            const newIndex = appState.areas.length - 1;
+            switchView(newIndex);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            showToast(`➕ ${locationLabel(newIndex)} added. Give it a name!`);
+        }
+
+        function openRemoveModal() {
+            if (appState.areas.length <= MIN_LOCATIONS) return;
+            const i = appState.currentArea;
+            document.getElementById('remove-modal-text').textContent =
+                `This will permanently delete ${locationLabel(i)} (${areaName(appState.areas[i], i)}) and all the traffic, litter, noise and survey data recorded there.`;
+            document.getElementById('remove-modal').classList.remove('hidden');
+        }
+
+        function closeRemoveModal() {
+            document.getElementById('remove-modal').classList.add('hidden');
+        }
+
+        function confirmRemoveLocation() {
+            if (appState.areas.length <= MIN_LOCATIONS) {
+                closeRemoveModal();
+                return;
+            }
+            const i = appState.currentArea;
+            appState.areas.splice(i, 1);
+            const next = Math.min(i, appState.areas.length - 1);
+            appState.currentArea = next;
+            appState.currentView = next;
+            saveState();
+            renderAll();
+            closeRemoveModal();
+            showToast('🗑️ Location removed.');
+        }
+
+        function adjustCount(category, itemId, delta) {
+            const area = appState.areas[appState.currentArea];
+            const currentVal = area[category][itemId] || 0;
+            const nextVal = Math.max(0, currentVal + delta);
+            area[category][itemId] = nextVal;
+            saveState();
+            renderCounts();
+        }
+
+        function setEqsScore(criterionId, score) {
+            const area = appState.areas[appState.currentArea];
+            area.eqs[criterionId] = score;
+            saveState();
+            renderEqs();
+        }
+
+        function renderTabs() {
+            const activeView = appState.currentView;
+            const tabSound = document.getElementById('tab-sound');
+            const badgeSound = document.getElementById('badge-sound');
+
+            const locationView = document.getElementById('location-survey-view');
+            const soundView = document.getElementById('sound-monitor-view');
+
+            const baseClass = 'flex-1 min-w-[170px] py-2.5 px-3.5 rounded-xl font-bold text-left transition flex items-center justify-between';
+            const inactiveClass = `${baseClass} bg-emerald-900/60 text-emerald-100 hover:bg-emerald-900`;
+            const activeClass = `${baseClass} bg-white text-emerald-900 shadow-md ring-2 ring-amber-400`;
+            const activeBadge = 'bg-emerald-100 text-emerald-800 text-xs font-extrabold px-2.5 py-1 rounded-full shrink-0';
+            const inactiveBadge = 'bg-emerald-800 text-emerald-200 text-xs font-bold px-2.5 py-1 rounded-full shrink-0';
+
+            document.getElementById('location-tabs').innerHTML = appState.areas.map((area, i) => {
+                const isActive = activeView === i;
+                return `
+                    <button onclick="switchView(${i})" class="${isActive ? activeClass : inactiveClass}">
+                        <div class="truncate pr-2 min-w-0">
+                            <span class="text-[11px] uppercase tracking-wider ${isActive ? 'text-emerald-600' : 'text-emerald-300'} font-extrabold flex items-center gap-1.5">
+                                <span class="w-2.5 h-2.5 rounded-full ${locColor(i).bar} inline-block shrink-0"></span>${locationLabel(i)}
+                            </span>
+                            <span class="text-sm sm:text-base truncate block">${escapeHtml(areaName(area, i))}</span>
+                        </div>
+                        <span class="${isActive ? activeBadge : inactiveBadge}">${isActive ? 'Recording' : 'Switch'}</span>
+                    </button>
+                `;
+            }).join('');
+
+            document.getElementById('add-location-btn').classList.toggle('hidden', appState.areas.length >= MAX_LOCATIONS);
+
+            tabSound.className = activeView === 'sound' ? activeClass : inactiveClass;
+            badgeSound.textContent = activeView === 'sound' ? 'Active' : 'Open';
+            badgeSound.className = activeView === 'sound'
+                ? 'bg-rose-100 text-rose-800 text-xs font-extrabold px-2.5 py-1 rounded-full shrink-0'
+                : 'bg-emerald-800 text-emerald-200 text-xs font-bold px-2.5 py-1 rounded-full shrink-0';
+
+            if (activeView === 'sound') {
+                locationView.classList.add('hidden');
+                soundView.classList.remove('hidden');
+                renderSoundLocationCards();
+            } else {
+                soundView.classList.add('hidden');
+                locationView.classList.remove('hidden');
+            }
+        }
+
+        function renderMetadata() {
+            const area = appState.areas[appState.currentArea];
+            document.getElementById('input-area-name').value = area.name;
+            document.getElementById('input-area-grid').value = area.grid;
+            document.getElementById('input-area-density').value = area.density;
+            document.getElementById('input-area-notes').value = area.notes;
+            document.getElementById('remove-location-btn').classList.toggle('hidden', appState.areas.length <= MIN_LOCATIONS);
+
+            const soundEl = document.getElementById('location-sound-summary');
+            if (area.sound && area.sound.avg !== null) {
+                soundEl.textContent = `Average: ${area.sound.avg} dB • Peak: ${area.sound.peak} dB`;
+            } else {
+                soundEl.textContent = 'Not measured yet';
+            }
+        }
+
+        function renderCounts() {
+            const area = appState.areas[appState.currentArea];
+
+            // Render Traffic Cards
+            const trafficGrid = document.getElementById('traffic-grid');
+            let trafficSum = 0;
+            trafficGrid.innerHTML = TRAFFIC_TYPES.map(item => {
+                const count = area.traffic[item.id] || 0;
+                trafficSum += count;
+                return `
+                    <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-3 flex flex-col items-center justify-between text-center shadow-sm">
+                        <span class="text-3xl mb-1">${item.emoji}</span>
+                        <span class="font-bold text-slate-800 text-sm leading-tight mb-2">${item.label}</span>
+                        <div class="text-3xl font-black text-sky-900 my-1">${count}</div>
+                        <div class="grid grid-cols-3 gap-1.5 w-full mt-2">
+                            <button onclick="adjustCount('traffic', '${item.id}', -1)" class="bg-slate-200 hover:bg-slate-300 text-slate-700 font-extrabold py-2.5 rounded-xl text-base transition tap-active" aria-label="Decrease ${item.label}">-1</button>
+                            <button onclick="adjustCount('traffic', '${item.id}', 1)" class="col-span-2 bg-sky-600 hover:bg-sky-500 text-white font-extrabold py-2.5 rounded-xl text-base shadow-sm transition tap-active" aria-label="Add ${item.label}">+1</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            document.getElementById('traffic-total').textContent = trafficSum;
+
+            // Render Litter Cards
+            const litterGrid = document.getElementById('litter-grid');
+            let litterSum = 0;
+            litterGrid.innerHTML = LITTER_TYPES.map(item => {
+                const count = area.litter[item.id] || 0;
+                litterSum += count;
+                return `
+                    <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-3 flex flex-col items-center justify-between text-center shadow-sm">
+                        <span class="text-3xl mb-1">${item.emoji}</span>
+                        <span class="font-bold text-slate-800 text-sm leading-tight mb-2">${item.label}</span>
+                        <div class="text-3xl font-black text-amber-900 my-1">${count}</div>
+                        <div class="grid grid-cols-3 gap-1.5 w-full mt-2">
+                            <button onclick="adjustCount('litter', '${item.id}', -1)" class="bg-slate-200 hover:bg-slate-300 text-slate-700 font-extrabold py-2.5 rounded-xl text-base transition tap-active" aria-label="Decrease ${item.label}">-1</button>
+                            <button onclick="adjustCount('litter', '${item.id}', 1)" class="col-span-2 bg-amber-500 hover:bg-amber-400 text-slate-900 font-extrabold py-2.5 rounded-xl text-base shadow-sm transition tap-active" aria-label="Add ${item.label}">+1</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            document.getElementById('litter-total').textContent = litterSum;
+        }
+
+        function renderEqs() {
+            const area = appState.areas[appState.currentArea];
+            const container = document.getElementById('eqs-container');
+            let eqsSum = 0;
+
+            container.innerHTML = EQS_CRITERIA.map(crit => {
+                const currentScore = area.eqs[crit.id] || 3;
+                eqsSum += currentScore;
+
+                const buttonsHtml = [1, 2, 3, 4, 5].map(score => {
+                    const isSelected = currentScore === score;
+                    let colorClasses = 'bg-slate-100 text-slate-700 border-slate-300 hover:bg-slate-200';
+                    if (isSelected) {
+                        if (score <= 2) colorClasses = 'bg-rose-600 text-white border-rose-700 ring-2 ring-rose-300';
+                        else if (score === 3) colorClasses = 'bg-amber-400 text-slate-900 border-amber-500 ring-2 ring-amber-200';
+                        else colorClasses = 'bg-emerald-600 text-white border-emerald-700 ring-2 ring-emerald-300';
+                    }
+                    return `
+                        <button onclick="setEqsScore('${crit.id}', ${score})" class="flex-1 py-3 rounded-xl font-black text-lg border transition tap-active ${colorClasses}">
+                            ${score}
+                        </button>
+                    `;
+                }).join('');
+
+                return `
+                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-2.5">
+                            <span class="font-bold text-slate-800 text-base">${crit.label}</span>
+                            <div class="flex items-center justify-between sm:gap-4 text-xs font-semibold text-slate-500">
+                                <span>${crit.low}</span>
+                                <span>${crit.high}</span>
+                            </div>
+                        </div>
+                        <div class="flex gap-2">
+                            ${buttonsHtml}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            document.getElementById('eqs-total').textContent = eqsSum;
+        }
+
+        function renderAll() {
+            renderTabs();
+            renderMetadata();
+            renderCounts();
+            renderEqs();
+            renderSoundLocationCards();
+        }
+
+        // --- Decibel Sound Monitor Logic (Web Audio API) ---
+        let audioCtx = null;
+        let micStream = null;
+        let analyser = null;
+        let micAnimFrame = null;
+        let isListening = false;
+
+        let dbSamples = [];
+        let peakDb = 0;
+        let currentLiveDb = 0;
+        let sampleCountdown = null;
+        let sampleSecondsLeft = 15;
+
+        async function toggleMicrophone() {
+            if (isListening) {
+                stopMicrophone();
+            } else {
+                await startMicrophone();
+            }
+        }
+
+        async function startMicrophone() {
+            const errorBox = document.getElementById('mic-error-box');
+            errorBox.classList.add('hidden');
+
+            try {
+                // Turn off voice-call processing so loud and quiet places aren't evened out
+                micStream = await navigator.mediaDevices.getUserMedia({
+                    audio: {
+                        echoCancellation: false,
+                        noiseSuppression: false,
+                        autoGainControl: false
+                    },
+                    video: false
+                });
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new AudioContextClass();
+                const source = audioCtx.createMediaStreamSource(micStream);
+                analyser = audioCtx.createAnalyser();
+                analyser.fftSize = 512;
+                source.connect(analyser);
+
+                isListening = true;
+                const btn = document.getElementById('mic-toggle-btn');
+                btn.innerHTML = `
+                    <span class="w-2.5 h-2.5 rounded-full bg-white animate-ping"></span>
+                    Stop Listening
+                `;
+                btn.className = 'bg-slate-800 hover:bg-slate-700 text-white font-extrabold px-5 py-3 rounded-xl shadow-sm flex items-center gap-2 transition tap-active';
+
+                updateSoundLoop();
+            } catch (err) {
+                console.error('Microphone error:', err);
+                errorBox.classList.remove('hidden');
+            }
+        }
+
+        function stopMicrophone() {
+            isListening = false;
+            if (micAnimFrame) {
+                cancelAnimationFrame(micAnimFrame);
+                micAnimFrame = null;
+            }
+            if (sampleCountdown) {
+                clearInterval(sampleCountdown);
+                sampleCountdown = null;
+            }
+            if (micStream) {
+                micStream.getTracks().forEach(track => track.stop());
+                micStream = null;
+            }
+            if (audioCtx) {
+                audioCtx.close();
+                audioCtx = null;
+            }
+
+            const btn = document.getElementById('mic-toggle-btn');
+            btn.innerHTML = `
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"/>
+                </svg>
+                Start Listening
+            `;
+            btn.className = 'bg-rose-600 hover:bg-rose-500 text-white font-extrabold px-5 py-3 rounded-xl shadow-sm flex items-center gap-2 transition tap-active';
+            document.getElementById('live-db-category').textContent = 'Paused';
+        }
+
+        function updateSoundLoop() {
+            if (!isListening || !analyser) return;
+
+            const dataArray = new Uint8Array(analyser.fftSize);
+            analyser.getByteTimeDomainData(dataArray);
+
+            // Calculate Root Mean Square (RMS) amplitude
+            let sumSquares = 0;
+            for (let i = 0; i < dataArray.length; i++) {
+                const normalized = (dataArray[i] - 128) / 128;
+                sumSquares += normalized * normalized;
+            }
+            const rms = Math.sqrt(sumSquares / dataArray.length);
+
+            // Map RMS to approximate classroom/outdoor SPL decibel range (30 dB - 105 dB)
+            const rawDb = rms > 0.0001 ? 20 * Math.log10(rms) + 98 : 30;
+            currentLiveDb = Math.round(Math.min(105, Math.max(30, rawDb)));
+
+            dbSamples.push(currentLiveDb);
+            if (currentLiveDb > peakDb) peakDb = currentLiveDb;
+            const avgDb = Math.round(dbSamples.reduce((a, b) => a + b, 0) / dbSamples.length);
+
+            // Update UI Readouts
+            const liveValEl = document.getElementById('live-db-value');
+            const catEl = document.getElementById('live-db-category');
+            const barEl = document.getElementById('db-meter-bar');
+
+            liveValEl.textContent = currentLiveDb;
+            document.getElementById('avg-db-value').textContent = `${avgDb} dB`;
+            document.getElementById('peak-db-value').textContent = `${peakDb} dB`;
+
+            const pct = Math.min(100, Math.max(0, ((currentLiveDb - 30) / 70) * 100));
+            barEl.style.width = `${pct}%`;
+
+            if (currentLiveDb < 50) {
+                liveValEl.className = 'text-6xl font-black font-mono text-emerald-400';
+                barEl.className = 'h-full rounded-full transition-all duration-75 bg-emerald-500';
+                catEl.textContent = 'Quiet / Peaceful';
+            } else if (currentLiveDb < 70) {
+                liveValEl.className = 'text-6xl font-black font-mono text-sky-400';
+                barEl.className = 'h-full rounded-full transition-all duration-75 bg-sky-500';
+                catEl.textContent = 'Moderate (Conversation)';
+            } else if (currentLiveDb < 85) {
+                liveValEl.className = 'text-6xl font-black font-mono text-amber-400';
+                barEl.className = 'h-full rounded-full transition-all duration-75 bg-amber-500';
+                catEl.textContent = 'Busy Traffic Noise';
+            } else {
+                liveValEl.className = 'text-6xl font-black font-mono text-rose-400';
+                barEl.className = 'h-full rounded-full transition-all duration-75 bg-rose-500';
+                catEl.textContent = 'Very Loud!';
+            }
+
+            micAnimFrame = requestAnimationFrame(updateSoundLoop);
+        }
+
+        function resetSoundStats() {
+            dbSamples = [];
+            peakDb = 0;
+            sampleSecondsLeft = 15;
+            document.getElementById('avg-db-value').textContent = '--';
+            document.getElementById('peak-db-value').textContent = '--';
+            document.getElementById('sample-timer-value').textContent = '15s';
+            if (!isListening) {
+                document.getElementById('live-db-value').textContent = '--';
+                document.getElementById('db-meter-bar').style.width = '0%';
+            }
+        }
+
+        async function start15sSample() {
+            if (sampleCountdown) {
+                clearInterval(sampleCountdown);
+                sampleCountdown = null;
+            }
+            resetSoundStats();
+            if (!isListening) {
+                await startMicrophone();
+                if (!isListening) return;
+            }
+
+            sampleSecondsLeft = 15;
+            const timerEl = document.getElementById('sample-timer-value');
+            timerEl.textContent = `${sampleSecondsLeft}s`;
+
+            sampleCountdown = setInterval(() => {
+                sampleSecondsLeft--;
+                timerEl.textContent = `${sampleSecondsLeft}s`;
+                if (sampleSecondsLeft <= 0) {
+                    clearInterval(sampleCountdown);
+                    sampleCountdown = null;
+                    stopMicrophone();
+                    timerEl.textContent = 'Done!';
+                    showToast('✅ 15-second sound sample complete! Save it to your location.');
+                }
+            }, 1000);
+        }
+
+        function saveSoundToLocation(index) {
+            if (dbSamples.length === 0) {
+                showToast('⚠️ Measure some sound first before saving!');
+                return;
+            }
+            const avgDb = Math.round(dbSamples.reduce((a, b) => a + b, 0) / dbSamples.length);
+            appState.areas[index].sound = { avg: avgDb, peak: peakDb };
+            saveState();
+            renderSoundLocationCards();
+            renderMetadata();
+            showToast(`🔊 Saved ${avgDb} dB (Peak ${peakDb} dB) to ${locationLabel(index)}!`);
+        }
+
+        function renderSoundLocationCards() {
+            const container = document.getElementById('sound-save-cards');
+            if (!container) return;
+            container.innerHTML = appState.areas.map((area, i) => {
+                const c = locColor(i);
+                const saved = area.sound && area.sound.avg !== null
+                    ? `<span class="text-emerald-700 font-bold">Saved: Avg ${area.sound.avg} dB (Peak ${area.sound.peak} dB)</span>`
+                    : 'Saved: Not recorded yet';
+                return `
+                    <div class="bg-white p-4 rounded-xl border ${c.border} flex flex-col justify-between gap-3">
+                        <div>
+                            <span class="text-xs font-extrabold uppercase ${c.text}">${locationLabel(i)}</span>
+                            <h4 class="font-bold text-slate-800 truncate">${escapeHtml(areaName(area, i))}</h4>
+                            <p class="text-xs font-semibold text-slate-500 mt-1">${saved}</p>
+                        </div>
+                        <button onclick="saveSoundToLocation(${i})" class="w-full ${c.btn} text-white font-bold py-2.5 px-4 rounded-xl text-sm transition tap-active">
+                            Save to ${locationLabel(i)}
+                        </button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // --- Summary & Comparison Modal (Lesson 6 Prep) ---
+        function getAreaTotals(area) {
+            const sum = obj => Object.values(obj || {}).reduce((a, b) => a + b, 0);
+            const avgDb = area.sound && area.sound.avg !== null ? area.sound.avg : null;
+            const peakDb = area.sound && area.sound.peak !== null ? area.sound.peak : null;
+            return { traffic: sum(area.traffic), litter: sum(area.litter), eqs: sum(area.eqs), avgDb, peakDb };
+        }
+
+        // The value that counts as a "full" bar for each measure
+        function getComparisonScales(totals) {
+            return {
+                traffic: Math.max(1, ...totals.map(t => t.traffic)),
+                litter: Math.max(1, ...totals.map(t => t.litter)),
+                db: Math.max(100, ...totals.map(t => t.avgDb || 0))
+            };
+        }
+
+        // Trim long names with "…" (the image library clips CSS-ellipsis text badly)
+        function shortName(name, maxLength) {
+            return name.length > maxLength ? name.slice(0, maxLength - 1).trimEnd() + '…' : name;
+        }
+
+        function soundSummary(t) {
+            return t.avgDb !== null ? `${t.avgDb} dB avg (Peak: ${t.peakDb} dB)` : 'Not recorded';
+        }
+
+        function openSummaryModal() {
+            const areas = appState.areas;
+            const totals = areas.map(getAreaTotals);
+            const scales = getComparisonScales(totals);
+            const maxTraffic = scales.traffic;
+            const maxLitter = scales.litter;
+            const maxDb = scales.db;
+
+            const statTile = (label, value, colorClass, borderClass) => `
+                <div class="bg-white p-2 rounded-xl border ${borderClass}">
+                    <span class="text-[11px] text-slate-500 block font-bold">${label}</span>
+                    <span class="text-xl font-black ${colorClass}">${value}</span>
+                </div>`;
+
+            const overviewCards = areas.map((area, i) => {
+                const t = totals[i];
+                const c = locColor(i);
+                return `
+                    <div class="${c.card} border-2 rounded-2xl p-4">
+                        <span class="text-xs font-extrabold uppercase tracking-wider ${c.text}">${locationLabel(i)} · ${escapeHtml(area.density)}</span>
+                        <h3 class="text-lg font-extrabold text-slate-900 mt-0.5">${escapeHtml(areaName(area, i))}</h3>
+                        <p class="text-xs text-slate-500 mb-3">${area.grid ? 'Grid/Landmark: ' + escapeHtml(area.grid) : 'No landmark entered'}</p>
+                        <div class="grid grid-cols-4 gap-1.5 text-center">
+                            ${statTile('Traffic', t.traffic, 'text-sky-700', c.inner)}
+                            ${statTile('Litter', t.litter, 'text-amber-600', c.inner)}
+                            ${statTile('Noise', t.avgDb !== null ? t.avgDb + 'dB' : '--', 'text-rose-600', c.inner)}
+                            ${statTile('Quality', t.eqs + '/25', 'text-purple-700', c.inner)}
+                        </div>
+                        <p class="text-xs text-slate-700 mt-3 bg-white p-2.5 rounded-xl border ${c.inner}">
+                            <strong class="font-bold">Notes:</strong> ${area.notes ? escapeHtml(area.notes) : 'No field notes recorded.'}
+                        </p>
+                    </div>`;
+            }).join('');
+
+            // One labelled bar per location for a measure
+            const comparisonBlock = (title, valueFn, pctFn) => `
+                <div>
+                    <div class="text-xs font-bold text-slate-600 mb-1.5">${title}</div>
+                    <div class="space-y-1.5">
+                        ${areas.map((area, i) => `
+                            <div class="flex items-center gap-2">
+                                <span class="w-28 sm:w-44 shrink-0 truncate text-xs font-bold text-slate-700">${escapeHtml(areaName(area, i))}</span>
+                                <div class="flex-1 bg-slate-200 rounded-full h-4 overflow-hidden">
+                                    <div class="${locColor(i).bar} h-4 rounded-full transition-all" style="width: ${pctFn(totals[i])}%"></div>
+                                </div>
+                                <span class="w-14 shrink-0 text-right text-xs font-black text-slate-800">${valueFn(totals[i])}</span>
+                            </div>`).join('')}
+                    </div>
+                </div>`;
+
+            document.getElementById('summary-content').innerHTML = `
+                <!-- Overview Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">${overviewCards}</div>
+
+                <!-- Visual Comparison Bars -->
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 space-y-5">
+                    <h4 class="font-extrabold text-slate-800 text-base">Visual Data Comparison</h4>
+                    ${comparisonBlock('Total Traffic Count', t => t.traffic, t => (t.traffic / maxTraffic) * 100)}
+                    ${comparisonBlock('Total Litter Count', t => t.litter, t => (t.litter / maxLitter) * 100)}
+                    ${comparisonBlock('Average Sound Level (dB)', t => t.avgDb !== null ? t.avgDb + ' dB' : 'N/A', t => t.avgDb !== null ? (t.avgDb / maxDb) * 100 : 0)}
+                    ${comparisonBlock('Environmental Quality Score (out of 25)', t => t.eqs + '/25', t => (t.eqs / 25) * 100)}
+                </div>
+            `;
+
+            document.getElementById('summary-modal').classList.remove('hidden');
+        }
+
+        function closeSummaryModal() {
+            document.getElementById('summary-modal').classList.add('hidden');
+        }
+
+        // Builds the A4 worksheet (used for printing and for Save as Image)
+        function buildWorksheetHtml() {
+            const areas = appState.areas;
+            const totals = areas.map(getAreaTotals);
+            const scales = getComparisonScales(totals);
+            const todayStr = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+            const cell = 'padding: 3px 7px; border: 1px solid #cbd5e1;';
+            const cellCenter = cell + ' text-align: center;';
+
+            // Column header for a location: full name, or short "Loc N"
+            const locHeader = (area, i, short) => {
+                const c = locColor(i);
+                const label = short ? 'Loc ' + (i + 1) : locationLabel(i) + ': ' + escapeHtml(areaName(area, i));
+                return `<th style="padding: 5px 8px; text-align: ${short ? 'center' : 'left'}; background: ${c.hexBg}; border: 1px solid ${c.hexBorder}; color: ${c.hexText};">${label}</th>`;
+            };
+            const shortHeaders = areas.map((a, i) => locHeader(a, i, true)).join('');
+
+            const overviewRow = (label, valueFn, extraStyle) => `
+                <tr>
+                    <td style="${cell} font-weight: 700;">${label}</td>
+                    ${areas.map((a, i) => `<td style="${cell} ${extraStyle || ''}">${valueFn(a, totals[i])}</td>`).join('')}
+                </tr>`;
+
+            const tallyTable = (title, head, firstCol, types, key, totalLabel, width) => `
+                <table style="width: ${width}; border-collapse: collapse; margin-bottom: 12px;">
+                    <thead>
+                        <tr><th colspan="${areas.length + 1}" style="text-align: left; padding: 5px 8px; background: ${head.bg}; border: 1px solid ${head.border}; color: ${head.color};">${title}</th></tr>
+                        <tr style="background: #f8fafc;"><th style="${cell} text-align: left;">${firstCol}</th>${shortHeaders}</tr>
+                    </thead>
+                    <tbody>
+                        ${types.map(item => `
+                            <tr>
+                                <td style="${cell}">${item.emoji} ${item.label}</td>
+                                ${areas.map(a => `<td style="${cellCenter}">${a[key][item.id] || 0}</td>`).join('')}
+                            </tr>`).join('')}
+                        <tr style="background: #f1f5f9; font-weight: 800;">
+                            <td style="${cell}">${totalLabel}</td>
+                            ${totals.map(t => `<td style="${cellCenter}">${t[key]}</td>`).join('')}
+                        </tr>
+                    </tbody>
+                </table>`;
+
+            // Up to 3 locations: traffic & litter side by side. More: stack them full width.
+            const sideBySide = areas.length <= 3;
+            const tallyWidth = sideBySide ? '50%' : '100%';
+            const trafficTable = tallyTable('Method 1: Timed Traffic Tally', { bg: '#e0f2fe', border: '#bae6fd', color: '#0369a1' }, 'Category', TRAFFIC_TYPES, 'traffic', 'Total Traffic', tallyWidth);
+            const litterTable = tallyTable('Method 2: Litter Survey Tally', { bg: '#fef3c7', border: '#fde68a', color: '#92400e' }, 'Litter Type', LITTER_TYPES, 'litter', 'Total Litter', tallyWidth);
+
+            // One block of bars per measure, one bar per location
+            const printBars = (title, valueFn, pctFn) => `
+                <div style="flex: 1 1 calc(50% - 8px); min-width: 0; box-sizing: border-box;">
+                    <div style="font-weight: 700; font-size: 10.5px; color: #334155; margin-bottom: 3px;">${title}</div>
+                    ${areas.map((a, i) => `
+                        <div style="display: flex; align-items: center; gap: 6px; margin-bottom: 3px;">
+                            <span style="display: block; width: 32%; flex-shrink: 0; font-size: 10px; line-height: 15px; white-space: nowrap; color: #334155;">${i + 1}. ${escapeHtml(shortName(areaName(a, i), 20))}</span>
+                            <div style="flex: 1; height: 10px; background: #e2e8f0; border-radius: 5px; overflow: hidden;">
+                                <div style="height: 100%; width: ${pctFn(totals[i])}%; background: ${locColor(i).hexBar}; border-radius: 5px;"></div>
+                            </div>
+                            <span style="width: 42px; text-align: right; font-size: 10px; font-weight: 800;">${valueFn(totals[i])}</span>
+                        </div>`).join('')}
+                </div>`;
+
+            return `
+                <div style="font-family: 'Inter', sans-serif; color: #1e293b; max-width: 100%; font-size: ${areas.length > 3 ? 10.5 : 11.5}px; line-height: 1.35;">
+                    <!-- Header Banner -->
+                    <div style="border-bottom: 2px solid #047857; padding-bottom: 8px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: flex-end;">
+                        <div>
+                            <div style="font-size: 10px; font-weight: 800; text-transform: uppercase; color: #047857; letter-spacing: 0.05em;">Year 6 Geography • Population &amp; Environment Fieldwork</div>
+                            <h1 style="font-size: 18px; font-weight: 800; margin: 2px 0 0 0; color: #0f172a;">Enquiry: How is population impacting our locality?</h1>
+                        </div>
+                        <div style="text-align: right; font-size: 11px;">
+                            <div><strong>Name(s):</strong> ___________________________</div>
+                            <div style="margin-top: 4px;"><strong>Date:</strong> ${todayStr}</div>
+                        </div>
+                    </div>
+
+                    <!-- Location Overview -->
+                    <table style="width: 100%; border-collapse: collapse; margin-bottom: 12px;">
+                        <thead>
+                            <tr>
+                                <th style="width: 22%; text-align: left; padding: 6px 8px; background: #f1f5f9; border: 1px solid #cbd5e1;">Fieldwork Measure</th>
+                                ${areas.map((a, i) => locHeader(a, i, false)).join('')}
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${overviewRow('Population Density', a => escapeHtml(a.density))}
+                            ${overviewRow('Grid Ref / Landmark', a => a.grid ? escapeHtml(a.grid) : '—')}
+                            ${overviewRow('Sound Level (dB)', (a, t) => soundSummary(t), 'font-weight: 700;')}
+                            ${overviewRow('Env. Quality Score', (a, t) => `${t.eqs} / 25`, 'font-weight: 800; font-size: 13px;')}
+                        </tbody>
+                    </table>
+
+                    <!-- Quantitative Breakdown: Traffic & Litter -->
+                    ${sideBySide
+                        ? `<div style="display: flex; gap: 12px;">${trafficTable}${litterTable}</div>`
+                        : trafficTable + litterTable}
+
+                    <!-- Environmental Quality Breakdown -->
+                    <table style="width: 100%; border-collapse: collapse; margin-bottom: 12px;">
+                        <thead>
+                            <tr><th colspan="${areas.length + 1}" style="text-align: left; padding: 5px 8px; background: #f3e8ff; border: 1px solid #e9d5ff; color: #6b21a8;">Method 3: Environmental Quality Survey (1 = Very Poor, 5 = Excellent)</th></tr>
+                            <tr style="background: #f8fafc;"><th style="${cell} text-align: left;">Criterion</th>${shortHeaders}</tr>
+                        </thead>
+                        <tbody>
+                            ${EQS_CRITERIA.map(crit => `
+                                <tr>
+                                    <td style="${cell}">${crit.label}</td>
+                                    ${areas.map(a => `<td style="${cellCenter}"><strong>${a.eqs[crit.id]}</strong>/5</td>`).join('')}
+                                </tr>`).join('')}
+                            <tr style="background: #f1f5f9; font-weight: 800;">
+                                <td style="${cell}">Total Score</td>
+                                ${totals.map(t => `<td style="${cellCenter}">${t.eqs}/25</td>`).join('')}
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <!-- Visual Data Comparison (starts page 2 when there are lots of locations) -->
+                    <div style="border: 1px solid #cbd5e1; border-radius: 6px; padding: 8px 10px; margin-bottom: 10px; page-break-inside: avoid; break-inside: avoid; ${areas.length > 3 ? 'page-break-before: always; break-before: page;' : ''}">
+                        <div style="font-weight: 800; font-size: 11px; color: #0f172a; margin-bottom: 6px;">Visual Data Comparison</div>
+                        <div style="display: flex; flex-wrap: wrap; gap: 8px 16px;">
+                            ${printBars('Total Traffic Count', t => t.traffic, t => (t.traffic / scales.traffic) * 100)}
+                            ${printBars('Total Litter Count', t => t.litter, t => (t.litter / scales.litter) * 100)}
+                            ${printBars('Average Sound Level (dB)', t => t.avgDb !== null ? t.avgDb + ' dB' : 'N/A', t => t.avgDb !== null ? (t.avgDb / scales.db) * 100 : 0)}
+                            ${printBars('Environmental Quality (out of 25)', t => t.eqs + '/25', t => (t.eqs / 25) * 100)}
+                        </div>
+                    </div>
+
+                    <!-- Field Notes -->
+                    <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 10px;">
+                        ${areas.map((a, i) => `
+                            <div style="flex: 1 1 ${areas.length === 2 ? 'calc(50% - 5px)' : 'calc(33.33% - 7px)'}; box-sizing: border-box; border: 1px solid #cbd5e1; border-radius: 6px; padding: 8px; background: #f8fafc;">
+                                <div style="font-weight: 800; font-size: 11px; color: ${locColor(i).hexText}; margin-bottom: 3px;">${locationLabel(i)} Field Notes:</div>
+                                <div style="min-height: 36px;">${a.notes ? escapeHtml(a.notes) : 'No notes recorded.'}</div>
+                            </div>`).join('')}
+                    </div>
+
+                    <!-- Lesson 6 Written Conclusion Lines for Book -->
+                    <div style="border: 1px solid #94a3b8; border-radius: 6px; padding: 8px;">
+                        <div style="font-weight: 800; font-size: 11px; margin-bottom: 6px;">Geographer's Conclusion (How does population size affect our local environment?):</div>
+                        <div style="border-bottom: 1px dashed #cbd5e1; height: 18px;"></div>
+                        <div style="border-bottom: 1px dashed #cbd5e1; height: 18px;"></div>
+                        <div style="border-bottom: 1px dashed #cbd5e1; height: 18px;"></div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function printFieldworkSheet() {
+            document.getElementById('printable-worksheet').innerHTML = buildWorksheetHtml();
+            window.print();
+        }
+
+        // --- Save as Image (so pupils can save the sheet to the Photos app) ---
+        const HTML2CANVAS_URL = 'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';
+        let fieldworkImageFile = null;
+        let isMakingImage = false;
+
+        function loadHtml2Canvas() {
+            if (window.html2canvas) return Promise.resolve();
+            return new Promise((resolve, reject) => {
+                const s = document.createElement('script');
+                s.src = HTML2CANVAS_URL;
+                s.onload = () => (window.html2canvas ? resolve() : reject(new Error('html2canvas missing')));
+                s.onerror = () => { s.remove(); reject(new Error('Could not load html2canvas')); };
+                document.head.appendChild(s);
+            });
+        }
+
+        async function saveFieldworkImage() {
+            if (isMakingImage) return;
+            isMakingImage = true;
+            const btn = document.getElementById('save-image-btn');
+            const originalLabel = btn.innerHTML;
+            btn.disabled = true;
+            btn.textContent = '⏳ Making image...';
+            let stage = null;
+            try {
+                await loadHtml2Canvas();
+
+                // Lay the sheet out off-screen at A4 width, then photograph it
+                stage = document.createElement('div');
+                stage.style.cssText = 'position: absolute; left: -10000px; top: 0; width: 794px; padding: 28px; background: #ffffff; box-sizing: border-box;';
+                stage.innerHTML = buildWorksheetHtml();
+                document.body.appendChild(stage);
+                if (document.fonts && document.fonts.ready) await document.fonts.ready;
+
+                const canvas = await html2canvas(stage, { scale: 2, backgroundColor: '#ffffff', logging: false });
+                const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+                if (!blob) throw new Error('Could not create image');
+
+                const dateStr = new Date().toISOString().slice(0, 10);
+                fieldworkImageFile = new File([blob], `fieldwork-${dateStr}.png`, { type: 'image/png' });
+                document.getElementById('image-modal-img').src = canvas.toDataURL('image/png');
+
+                const canShare = !!(navigator.canShare && navigator.canShare({ files: [fieldworkImageFile] }));
+                document.getElementById('share-image-btn').classList.toggle('hidden', !canShare);
+                document.getElementById('image-modal-help').innerHTML = canShare
+                    ? 'Tap <strong>Save to Photos</strong>, then choose <strong>Save Image</strong>. Or press and hold the picture and tap <strong>Save to Photos</strong>.'
+                    : 'Press and hold the picture, then tap <strong>Save to Photos</strong>.';
+                document.getElementById('image-modal').classList.remove('hidden');
+            } catch (err) {
+                console.error('Image error:', err);
+                showToast(window.html2canvas
+                    ? '⚠️ Could not make the image. Please try again.'
+                    : '⚠️ Saving as an image needs the internet. Try again on Wi-Fi.');
+            } finally {
+                if (stage) stage.remove();
+                btn.disabled = false;
+                btn.innerHTML = originalLabel;
+                isMakingImage = false;
+            }
+        }
+
+        async function shareFieldworkImage() {
+            if (!fieldworkImageFile) return;
+            try {
+                await navigator.share({ files: [fieldworkImageFile], title: 'Fieldwork sheet' });
+            } catch (err) {
+                if (err && err.name === 'AbortError') return; // pupil closed the Share menu
+                showToast('⚠️ Could not open the Share menu. Press and hold the picture instead.');
+            }
+        }
+
+        function closeImageModal() {
+            document.getElementById('image-modal').classList.add('hidden');
+        }
+
+        function copyReportToClipboard() {
+            const sections = appState.areas.map((a, i) => {
+                const t = getAreaTotals(a);
+                const breakdown = (types, key) => types.map(x => `${x.label}: ${a[key][x.id] || 0}`).join(', ');
+                return `${locationLabel(i).toUpperCase()}: ${areaName(a, i)}
+- Population Density: ${a.density}
+- Landmark/Grid Ref: ${a.grid || 'N/A'}
+- Traffic Total: ${t.traffic} (${breakdown(TRAFFIC_TYPES, 'traffic')})
+- Litter Total: ${t.litter} (${breakdown(LITTER_TYPES, 'litter')})
+- Sound Level: ${soundSummary(t)}
+- Environmental Quality Score: ${t.eqs}/25
+- Notes: ${a.notes || 'None'}`;
+            });
+
+            const summaryText = 'YEAR 6 GEOGRAPHY FIELDWORK DATA\nEnquiry: How is population impacting our environment?\n\n' + sections.join('\n\n');
+
+            const successMsg = '📋 Data copied! Ready to paste into your Lesson 6 report.';
+            const failMsg = '⚠️ Could not copy automatically. Try again, or use Print / Save PDF instead.';
+
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(summaryText)
+                    .then(() => showToast(successMsg))
+                    .catch(() => showToast(legacyCopy(summaryText) ? successMsg : failMsg));
+            } else {
+                showToast(legacyCopy(summaryText) ? successMsg : failMsg);
+            }
+        }
+
+        // Fallback for older browsers / non-HTTPS pages. Returns true only if the copy really worked.
+        function legacyCopy(text) {
+            const tempTextarea = document.createElement('textarea');
+            tempTextarea.value = text;
+            tempTextarea.setAttribute('readonly', '');
+            tempTextarea.style.position = 'fixed';
+            tempTextarea.style.top = '0';
+            tempTextarea.style.opacity = '0';
+            document.body.appendChild(tempTextarea);
+            tempTextarea.select();
+            tempTextarea.setSelectionRange(0, text.length); // needed on iOS
+            let ok = false;
+            try {
+                ok = document.execCommand('copy');
+            } catch (err) {
+                ok = false;
+            }
+            document.body.removeChild(tempTextarea);
+            return ok;
+        }
+
+        // --- Reset Modal Logic ---
+        function openResetModal() {
+            document.getElementById('reset-modal').classList.remove('hidden');
+        }
+
+        function closeResetModal() {
+            document.getElementById('reset-modal').classList.add('hidden');
+        }
+
+        function confirmResetAll() {
+            stopMicrophone();
+            resetSoundStats();
+            appState = {
+                currentView: 0,
+                currentArea: 0,
+                areas: createDefaultAreas()
+            };
+            saveState();
+            resetTimer();
+            renderAll();
+            closeResetModal();
+            showToast('All fieldwork data has been reset.');
+        }
+
+        // --- Toast Notification ---
+        function showToast(msg) {
+            const toast = document.getElementById('toast-banner');
+            toast.textContent = msg;
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3200);
+        }
+
+        // Initialize app on load
+        window.addEventListener('DOMContentLoaded', renderAll);
+    </script>
+</body>
+</html>
